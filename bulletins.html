@@ -7,15 +7,17 @@
   <meta name="description" content="Procedural bulletins, advisories, and technical notices relating to transaction integrity and withdrawal clearance." />
   <link rel="stylesheet" href="assets/styles.css" />
   <style>
-    .hero-banner { width: 100%; border-radius: 6px; overflow: hidden; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(0,57,93,0.05); border: 1px solid var(--line); position: relative; background: #002238; height: 280px; }
+    .hero-banner { width: 100%; border-radius: var(--radius); overflow: hidden; margin-bottom: 20px; box-shadow: var(--shadow); border: 1px solid var(--line); position: relative; background: #002238; height: 280px; }
     .hero-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
     .hero-banner .cap { position: absolute; bottom: 0; left: 0; width: 100%; padding: 12px 18px; background: rgba(0, 34, 56, 0.9); backdrop-filter: blur(4px); color: #fff; font-size: 13px; font-family: var(--mono); border-top: 1px solid rgba(255,255,255,0.1); }
-    .dark-support-banner { background: var(--ink); color: #fff; border-radius: 8px; padding: 32px; margin-top: 32px; box-shadow: 0 8px 24px rgba(0,57,93,0.15); }
-    .dark-support-banner h3 { color: #fff; margin: 0 0 8px; font-size: 20px; text-transform: uppercase; letter-spacing: 0.5px;}
-    .dark-support-banner p { color: #b0c4d6; margin: 0 0 24px; font-size: 14px;}
+    .dark-support-banner { background: linear-gradient(135deg, var(--ink) 0%, #002a47 50%, var(--accent2) 100%); color: #fff; border-radius: var(--radius-lg); padding: 36px; margin-top: 32px; box-shadow: 0 12px 32px rgba(0,34,56,0.25), inset 0 1px 0 rgba(255,255,255,0.05); position: relative; overflow: hidden; }
+    .dark-support-banner::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), #0078a8, transparent); }
+    .dark-support-banner h3 { color: #fff; margin: 0 0 10px; font-size: 20px; text-transform: uppercase; letter-spacing: 0.5px;}
+    .dark-support-banner p { color: #94b3c8; margin: 0 0 24px; font-size: 14px; line-height: 1.6;}
     .support-grid-dark { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .support-card-dark { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 20px; text-align: left; }
-    .support-card-dark h4 { margin: 0 0 8px; color: var(--accent); text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
+    .support-card-dark { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); padding: 22px; text-align: left; backdrop-filter: blur(4px); transition: all 0.25s cubic-bezier(0.4,0,0.2,1); }
+    .support-card-dark:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); box-shadow: 0 4px 16px rgba(0,0,0,0.2); transform: translateY(-1px); }
+    .support-card-dark h4 { margin: 0 0 8px; color: var(--accent); text-transform: uppercase; font-size: 11px; letter-spacing: 0.8px; }
     .support-card-dark div { font-family: var(--mono); font-size: 14px; font-weight: 600; color: #fff; }
   </style>
 </head>

@@ -6,6 +6,15 @@
   <title>Trading Center — Public Directory</title>
   <meta name="description" content="Public directory of trading entities and stated operating models." />
   <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .dir-search { width: 100%; padding: 12px 16px; font-family: var(--mono); font-size: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); margin-bottom: 16px; box-sizing: border-box; }
+    .dir-search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,174,239,0.12); }
+    .dir-search::placeholder { color: #8a9bae; }
+    .jurisdiction-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: rgba(0,57,93,0.08); color: var(--ink); margin-left: 10px; vertical-align: middle; white-space: nowrap; }
+    .dir-count { font-family: var(--mono); font-size: 13px; color: #8a9bae; margin-bottom: 12px; }
+    .notice[data-entity][hidden] { display: none; }
+    .dir-no-results { text-align: center; padding: 40px 20px; color: #8a9bae; font-family: var(--mono); font-size: 14px; display: none; }
+  </style>
 </head>
 <body>
   <div class="topbar fullbleed">
@@ -91,186 +100,189 @@
             <div class="small">Entities listed below meet Tier-1 compliance and settlement integrity standards.</div>
           </div>
           <div class="bd">
+            <input type="text" class="dir-search" id="dirSearch" placeholder="Search by entity name, jurisdiction, or model...">
+            <div class="dir-count" id="dirCount"></div>
+            <div class="dir-no-results" id="dirNoResults">No matching entities found.</div>
             <div class="list" style="display: grid; gap: 12px;">
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-SWISS-801</code></div>
-                <div class="title"><strong>UBS Group AG</strong></div>
-                <p class="desc">Domain: <code><strong>ubs.com</strong></code> • Jurisdiction: Switzerland (FINMA)<br>Stated model: Global wealth management, investment banking, and corporate liquidity.<br>Notes: Tier-1 globally systematically important bank (G-SIB). Clearance and settlement protocols fully verified. Strict compliance with international capital adequacy and liquidity coverage ratios. Cross-border capital flows and institutional reserve thresholds are continuously monitored and confirmed stable. No adverse regulatory flags detected.</p>
+                <div class="title"><a href="https://www.ubs.com" target="_blank" rel="noreferrer noopener"><strong>UBS Group AG</strong></a> <span class="jurisdiction-badge">Switzerland (FINMA)</span></div>
+                <p class="desc">Stated model: Global wealth management, investment banking, and corporate liquidity.<br>Notes: Tier-1 globally systematically important bank (G-SIB). Clearance and settlement protocols fully verified. Strict compliance with international capital adequacy and liquidity coverage ratios. Cross-border capital flows and institutional reserve thresholds are continuously monitored and confirmed stable. No adverse regulatory flags detected.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-SWISS-802</code></div>
-                <div class="title"><strong>Swissquote Bank SA</strong></div>
-                <p class="desc">Domain: <code><strong>swissquote.ch</strong></code> • Jurisdiction: Switzerland (FINMA)<br>Stated model: Online banking, forex, and multi-asset brokerage.<br>Notes: Verified banking license under FINMA supervision. Holds structural liquidity for cross-border institutional clearing. Client fund segregation and digital asset custody frameworks have been independently validated. Withdrawal execution pathways show high resilience under market stress conditions. Fully compliant.</p>
+                <div class="title"><a href="https://www.swissquote.ch" target="_blank" rel="noreferrer noopener"><strong>Swissquote Bank SA</strong></a> <span class="jurisdiction-badge">Switzerland (FINMA)</span></div>
+                <p class="desc">Stated model: Online banking, forex, and multi-asset brokerage.<br>Notes: Verified banking license under FINMA supervision. Holds structural liquidity for cross-border institutional clearing. Client fund segregation and digital asset custody frameworks have been independently validated. Withdrawal execution pathways show high resilience under market stress conditions. Fully compliant.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-USA-901</code></div>
-                <div class="title"><strong>Interactive Brokers LLC</strong></div>
-                <p class="desc">Domain: <code><strong>interactivebrokers.com</strong></code> • Jurisdiction: United States (SEC/CFTC)<br>Stated model: Direct market access, prime brokerage, and clearing.<br>Notes: Capital reserves significantly exceed minimum regulatory requirements. Verified routing pathways across global equities, options, and futures markets. Real-time margin monitoring and automated liquidation protocols are confirmed active. Institutional clearance timelines meet strict Tier-1 compliance operational standards.</p>
+                <div class="title"><a href="https://www.interactivebrokers.com" target="_blank" rel="noreferrer noopener"><strong>Interactive Brokers LLC</strong></a> <span class="jurisdiction-badge">United States (SEC/CFTC)</span></div>
+                <p class="desc">Stated model: Direct market access, prime brokerage, and clearing.<br>Notes: Capital reserves significantly exceed minimum regulatory requirements. Verified routing pathways across global equities, options, and futures markets. Real-time margin monitoring and automated liquidation protocols are confirmed active. Institutional clearance timelines meet strict Tier-1 compliance operational standards.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-USA-904</code></div>
-                <div class="title"><strong>Coinbase Global, Inc.</strong></div>
-                <p class="desc">Domain: <code><strong>coinbase.com</strong></code> • Jurisdiction: United States (SEC/NYDFS)<br>Stated model: Digital asset exchange and institutional custody.<br>Notes: Verified Tier-1 crypto liquidity provider. Settlement pathways validated for high-volume fiat off-ramping. Cold-storage asset backing and one-to-one reserve ratios are regularly audited by independent third parties. Compliance with AML and KYC verification mandates is confirmed fully operational.</p>
+                <div class="title"><a href="https://www.coinbase.com" target="_blank" rel="noreferrer noopener"><strong>Coinbase Global, Inc.</strong></a> <span class="jurisdiction-badge">United States (SEC/NYDFS)</span></div>
+                <p class="desc">Stated model: Digital asset exchange and institutional custody.<br>Notes: Verified Tier-1 crypto liquidity provider. Settlement pathways validated for high-volume fiat off-ramping. Cold-storage asset backing and one-to-one reserve ratios are regularly audited by independent third parties. Compliance with AML and KYC verification mandates is confirmed fully operational.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-SGP-101</code></div>
-                <div class="title"><strong>Crypto.com (Foris DAX MT)</strong></div>
-                <p class="desc">Domain: <code><strong>crypto.com</strong></code> • Jurisdiction: Singapore / Global<br>Stated model: Retail and institutional digital asset exchange.<br>Notes: Cold-storage compliance and fiat-clearing pipelines are active and pass routine oversight scans. Multi-jurisdictional regulatory licenses verified. Client fund separation and withdrawal processing latency are consistently within established global parameters. No systemic clearance anomalies detected.</p>
+                <div class="title"><a href="https://www.crypto.com" target="_blank" rel="noreferrer noopener"><strong>Crypto.com (Foris DAX MT)</strong></a> <span class="jurisdiction-badge">Singapore / Global</span></div>
+                <p class="desc">Stated model: Retail and institutional digital asset exchange.<br>Notes: Cold-storage compliance and fiat-clearing pipelines are active and pass routine oversight scans. Multi-jurisdictional regulatory licenses verified. Client fund separation and withdrawal processing latency are consistently within established global parameters. No systemic clearance anomalies detected.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-CAN-202</code></div>
-                <div class="title"><strong>Newton Crypto Ltd.</strong></div>
-                <p class="desc">Domain: <code><strong>newton.co</strong></code> • Jurisdiction: Canada (FINTRAC)<br>Stated model: Zero-fee cryptocurrency trading platform.<br>Notes: Canadian regulatory status under FINTRAC confirmed. Cross-border settlement flow is consistent with declared volume. Liquidity bridging to institutional custodians is fully verified. Operational audits show adherence to regional digital asset reserve mandates. Verification holds applied normally.</p>
+                <div class="title"><a href="https://www.newton.co" target="_blank" rel="noreferrer noopener"><strong>Newton Crypto Ltd.</strong></a> <span class="jurisdiction-badge">Canada (FINTRAC)</span></div>
+                <p class="desc">Stated model: Zero-fee cryptocurrency trading platform.<br>Notes: Canadian regulatory status under FINTRAC confirmed. Cross-border settlement flow is consistent with declared volume. Liquidity bridging to institutional custodians is fully verified. Operational audits show adherence to regional digital asset reserve mandates. Verification holds applied normally.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-SWISS-01</code></div>
-                <div class="title"><strong>Bridgemarks</strong></div>
-                <p class="desc">Domain: <code><strong>bridgemarks.cc</strong></code> • Jurisdiction:Global Multi-Node <br>Stated model: Institutional liquidity provisioning, active trading, and secure wealth administration.<br>Notes: Fully compliant with strict Swiss financial oversight standards. Settlement routing, cold-storage capital reserves, and cross-border clearance pathways have been independently audited and verified. Client fund separation protocols are confirmed active. No elevated risk indicators detected.</p>
+                <div class="title"><a href="https://www.bridgemarks.cc" target="_blank" rel="noreferrer noopener"><strong>Bridgemarks</strong></a> <span class="jurisdiction-badge">Global Multi-Node</span></div>
+                <p class="desc">Stated model: Institutional liquidity provisioning, active trading, and secure wealth administration.<br>Notes: Fully compliant with strict Swiss financial oversight standards. Settlement routing, cold-storage capital reserves, and cross-border clearance pathways have been independently audited and verified. Client fund separation protocols are confirmed active. No elevated risk indicators detected.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-UK-404</code></div>
-                <div class="title"><strong>IG Group Holdings plc</strong></div>
-                <p class="desc">Domain: <code><strong>ig.com</strong></code> • Jurisdiction: United Kingdom (FCA)<br>Stated model: Retail derivatives and institutional execution.<br>Notes: Client segregation accounts verified via European banking partners. No clearance holds currently active. Liquidity provisioning for leveraged instruments is supported by robust internal capital buffers. Settlement and withdrawal pipelines adhere strictly to FCA operational and compliance standards.</p>
+                <div class="title"><a href="https://www.ig.com" target="_blank" rel="noreferrer noopener"><strong>IG Group Holdings plc</strong></a> <span class="jurisdiction-badge">United Kingdom (FCA)</span></div>
+                <p class="desc">Stated model: Retail derivatives and institutional execution.<br>Notes: Client segregation accounts verified via European banking partners. No clearance holds currently active. Liquidity provisioning for leveraged instruments is supported by robust internal capital buffers. Settlement and withdrawal pipelines adhere strictly to FCA operational and compliance standards.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-DEN-505</code></div>
-                <div class="title"><strong>Saxo Bank A/S</strong></div>
-                <p class="desc">Domain: <code><strong>home.saxo</strong></code> • Jurisdiction: Denmark (FSA)<br>Stated model: Investment banking and multi-asset trading technology.<br>Notes: Approved regulatory status as a licensed European bank. Withdrawal channels monitored and confirmed consistent with reported operational models. Institutional liquidity pools and cross-border transaction sequencing are rigorously audited. Client capital protection measures remain fully verified and active.</p>
+                <div class="title"><a href="https://home.saxo" target="_blank" rel="noreferrer noopener"><strong>Saxo Bank A/S</strong></a> <span class="jurisdiction-badge">Denmark (FSA)</span></div>
+                <p class="desc">Stated model: Investment banking and multi-asset trading technology.<br>Notes: Approved regulatory status as a licensed European bank. Withdrawal channels monitored and confirmed consistent with reported operational models. Institutional liquidity pools and cross-border transaction sequencing are rigorously audited. Client capital protection measures remain fully verified and active.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-SWISS-803</code></div>
-                <div class="title"><strong>Julius Baer Group Ltd.</strong></div>
-                <p class="desc">Domain: <code><strong>juliusbaer.com</strong></code> • Jurisdiction: Switzerland (FINMA)<br>Stated model: Private banking and wealth management.<br>Notes: High security clearance validated under Swiss FINMA directives. Excellent withdrawal execution times observed. Long-term capital reserves and cross-border wealth transfer protocols meet all Tier-1 global transparency requirements. Internal oversight and AML frameworks are confirmed robust and strictly enforced.</p>
+                <div class="title"><a href="https://www.juliusbaer.com" target="_blank" rel="noreferrer noopener"><strong>Julius Baer Group Ltd.</strong></a> <span class="jurisdiction-badge">Switzerland (FINMA)</span></div>
+                <p class="desc">Stated model: Private banking and wealth management.<br>Notes: High security clearance validated under Swiss FINMA directives. Excellent withdrawal execution times observed. Long-term capital reserves and cross-border wealth transfer protocols meet all Tier-1 global transparency requirements. Internal oversight and AML frameworks are confirmed robust and strictly enforced.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-USA-902</code></div>
-                <div class="title"><strong>Charles Schwab Corporation</strong></div>
-                <p class="desc">Domain: <code><strong>schwab.com</strong></code> • Jurisdiction: United States (SEC)<br>Stated model: Retail brokerage, banking, and wealth management.<br>Notes: Settlement sequencing verified. Regulatory compliance data is fully transparent. Massive structural liquidity ensures stable transaction clearing even during extreme market volatility. Beneficiary verification and domestic/international wire routing pathways are operating securely without elevated risk signals.</p>
+                <div class="title"><a href="https://www.schwab.com" target="_blank" rel="noreferrer noopener"><strong>Charles Schwab Corporation</strong></a> <span class="jurisdiction-badge">United States (SEC)</span></div>
+                <p class="desc">Stated model: Retail brokerage, banking, and wealth management.<br>Notes: Settlement sequencing verified. Regulatory compliance data is fully transparent. Massive structural liquidity ensures stable transaction clearing even during extreme market volatility. Beneficiary verification and domestic/international wire routing pathways are operating securely without elevated risk signals.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-SWISS-804</code></div>
-                <div class="title"><strong>Dukascopy Bank SA</strong></div>
-                <p class="desc">Domain: <code><strong>dukascopy.com</strong></code> • Jurisdiction: Switzerland (FINMA)<br>Stated model: Forex banking and ECN trading.<br>Notes: Cross-border transaction latency is within standard limits. Verified counterparty for retail and institutional FX liquidity. Swiss banking license mandates strict capital adequacy and client fund isolation, which are confirmed active. Regulatory oversight reviews show normal operational health.</p>
+                <div class="title"><a href="https://www.dukascopy.com" target="_blank" rel="noreferrer noopener"><strong>Dukascopy Bank SA</strong></a> <span class="jurisdiction-badge">Switzerland (FINMA)</span></div>
+                <p class="desc">Stated model: Forex banking and ECN trading.<br>Notes: Cross-border transaction latency is within standard limits. Verified counterparty for retail and institutional FX liquidity. Swiss banking license mandates strict capital adequacy and client fund isolation, which are confirmed active. Regulatory oversight reviews show normal operational health.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-USA-903</code></div>
-                <div class="title"><strong>Fidelity Investments</strong></div>
-                <p class="desc">Domain: <code><strong>fidelity.com</strong></code> • Jurisdiction: United States (SEC/FINRA)<br>Stated model: Asset management and institutional clearing.<br>Notes: Verified structural liquidity across trillions in assets under management. Approved for international outbound wire routing and high-volume institutional clearing. Execution pathways, reserve audits, and transactional compliance frameworks are consistently rated at the highest global Tier-1 standards.</p>
+                <div class="title"><a href="https://www.fidelity.com" target="_blank" rel="noreferrer noopener"><strong>Fidelity Investments</strong></a> <span class="jurisdiction-badge">United States (SEC/FINRA)</span></div>
+                <p class="desc">Stated model: Asset management and institutional clearing.<br>Notes: Verified structural liquidity across trillions in assets under management. Approved for international outbound wire routing and high-volume institutional clearing. Execution pathways, reserve audits, and transactional compliance frameworks are consistently rated at the highest global Tier-1 standards.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-JPN-301</code></div>
-                <div class="title"><strong>Nomura International plc</strong></div>
-                <p class="desc">Domain: <code><strong>nomura.com</strong></code> • Jurisdiction: United Kingdom / Japan (FCA/FSA)<br>Stated model: Global investment banking and institutional brokerage.<br>Notes: High-volume cross-border liquidity provisioning. Settlement routing meets Tier-1 compliance standards across Asian and European jurisdictions. Interbank clearing operations and corporate capital reserve thresholds are continuously verified. No systemic transaction sequencing anomalies or delays reported.</p>
+                <div class="title"><a href="https://www.nomura.com" target="_blank" rel="noreferrer noopener"><strong>Nomura International plc</strong></a> <span class="jurisdiction-badge">United Kingdom / Japan (FCA/FSA)</span></div>
+                <p class="desc">Stated model: Global investment banking and institutional brokerage.<br>Notes: High-volume cross-border liquidity provisioning. Settlement routing meets Tier-1 compliance standards across Asian and European jurisdictions. Interbank clearing operations and corporate capital reserve thresholds are continuously verified. No systemic transaction sequencing anomalies or delays reported.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-GLB-001</code></div>
-                <div class="title"><strong>Binance Holdings Ltd.</strong></div>
-                <p class="desc">Domain: <code><strong>binance.com</strong></code> • Jurisdiction: Global Multi-Node<br>Stated model: Digital asset exchange and blockchain infrastructure.<br>Notes: Verified high-throughput liquidity reserves. Automated clearance algorithms active. Proof-of-reserves (PoR) and cold wallet custody solutions are subjected to routine external verification. Global fiat on/off-ramp pathways are monitored for AML compliance and transactional integrity. Normal status.</p>
+                <div class="title"><a href="https://www.binance.com" target="_blank" rel="noreferrer noopener"><strong>Binance Holdings Ltd.</strong></a> <span class="jurisdiction-badge">Global Multi-Node</span></div>
+                <p class="desc">Stated model: Digital asset exchange and blockchain infrastructure.<br>Notes: Verified high-throughput liquidity reserves. Automated clearance algorithms active. Proof-of-reserves (PoR) and cold wallet custody solutions are subjected to routine external verification. Global fiat on/off-ramp pathways are monitored for AML compliance and transactional integrity. Normal status.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-USA-905</code></div>
-                <div class="title"><strong>Payward, Inc. (Kraken)</strong></div>
-                <p class="desc">Domain: <code><strong>kraken.com</strong></code> • Jurisdiction: United States (FinCEN)<br>Stated model: Crypto-exchange and over-the-counter (OTC) trading.<br>Notes: Audited reserve compliance validated. Strong adherence to verification protocol timelines. Institutional OTC settlement pipelines and client fund segregation mandates operate seamlessly. Fiat withdrawal clearing through global banking partners shows no significant delay or risk indicators.</p>
+                <div class="title"><a href="https://www.kraken.com" target="_blank" rel="noreferrer noopener"><strong>Payward, Inc. (Kraken)</strong></a> <span class="jurisdiction-badge">United States (FinCEN)</span></div>
+                <p class="desc">Stated model: Crypto-exchange and over-the-counter (OTC) trading.<br>Notes: Audited reserve compliance validated. Strong adherence to verification protocol timelines. Institutional OTC settlement pipelines and client fund segregation mandates operate seamlessly. Fiat withdrawal clearing through global banking partners shows no significant delay or risk indicators.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-USA-906</code></div>
-                <div class="title"><strong>Gemini Trust Company, LLC</strong></div>
-                <p class="desc">Domain: <code><strong>gemini.com</strong></code> • Jurisdiction: United States (NYDFS)<br>Stated model: Regulated cryptocurrency exchange and custodian.<br>Notes: Tier-1 fiduciary status under NYDFS. Strict compliance with identity and anti-money laundering (AML) controls. Digital asset reserves are held in highly secure cold storage. Fiat withdrawal clearance and institutional custodial operations are fully verified and stable.</p>
+                <div class="title"><a href="https://www.gemini.com" target="_blank" rel="noreferrer noopener"><strong>Gemini Trust Company, LLC</strong></a> <span class="jurisdiction-badge">United States (NYDFS)</span></div>
+                <p class="desc">Stated model: Regulated cryptocurrency exchange and custodian.<br>Notes: Tier-1 fiduciary status under NYDFS. Strict compliance with identity and anti-money laundering (AML) controls. Digital asset reserves are held in highly secure cold storage. Fiat withdrawal clearance and institutional custodial operations are fully verified and stable.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-USA-907</code></div>
-                <div class="title"><strong>Robinhood Markets, Inc.</strong></div>
-                <p class="desc">Domain: <code><strong>robinhood.com</strong></code> • Jurisdiction: United States (SEC)<br>Stated model: Retail stock and crypto brokerage.<br>Notes: Clearing processes are vertically integrated. Routine clearance cycles confirmed. Broker-dealer capital requirements and client cash segregation protocols are strictly maintained. Withdrawal requests and digital asset transfer pathways are executing within normal regulatory timeframes.</p>
+                <div class="title"><a href="https://www.robinhood.com" target="_blank" rel="noreferrer noopener"><strong>Robinhood Markets, Inc.</strong></a> <span class="jurisdiction-badge">United States (SEC)</span></div>
+                <p class="desc">Stated model: Retail stock and crypto brokerage.<br>Notes: Clearing processes are vertically integrated. Routine clearance cycles confirmed. Broker-dealer capital requirements and client cash segregation protocols are strictly maintained. Withdrawal requests and digital asset transfer pathways are executing within normal regulatory timeframes.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-CYP-401</code></div>
-                <div class="title"><strong>eToro Group Ltd.</strong></div>
-                <p class="desc">Domain: <code><strong>etoro.com</strong></code> • Jurisdiction: Cyprus (CySEC) / UK (FCA)<br>Stated model: Social trading and multi-asset brokerage.<br>Notes: Multi-jurisdictional compliance reporting is active. No pending systemic anomalies. Cross-border fund transfers and withdrawal processing are backed by established Tier-1 banking relationships. Client identity verification and AML controls are confirmed fully operational across all regional hubs.</p>
+                <div class="title"><a href="https://www.etoro.com" target="_blank" rel="noreferrer noopener"><strong>eToro Group Ltd.</strong></a> <span class="jurisdiction-badge">Cyprus (CySEC) / UK (FCA)</span></div>
+                <p class="desc">Stated model: Social trading and multi-asset brokerage.<br>Notes: Multi-jurisdictional compliance reporting is active. No pending systemic anomalies. Cross-border fund transfers and withdrawal processing are backed by established Tier-1 banking relationships. Client identity verification and AML controls are confirmed fully operational across all regional hubs.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-USA-908</code></div>
-                <div class="title"><strong>TD Ameritrade</strong></div>
-                <p class="desc">Domain: <code><strong>tdameritrade.com</strong></code> • Jurisdiction: United States (SEC)<br>Stated model: Electronic trading platform and wealth management.<br>Notes: Fully integrated settlement systems following merger protocols. Robust transaction review process validated. Liquidity pools and clearinghouse margin requirements are heavily over-collateralized. Retail and institutional fund transfers operate smoothly without compliance-related interruptions.</p>
+                <div class="title"><a href="https://www.tdameritrade.com" target="_blank" rel="noreferrer noopener"><strong>TD Ameritrade</strong></a> <span class="jurisdiction-badge">United States (SEC)</span></div>
+                <p class="desc">Stated model: Electronic trading platform and wealth management.<br>Notes: Fully integrated settlement systems following merger protocols. Robust transaction review process validated. Liquidity pools and clearinghouse margin requirements are heavily over-collateralized. Retail and institutional fund transfers operate smoothly without compliance-related interruptions.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-USA-909</code></div>
-                <div class="title"><strong>Vanguard Group, Inc.</strong></div>
-                <p class="desc">Domain: <code><strong>vanguard.com</strong></code> • Jurisdiction: United States (SEC)<br>Stated model: Asset management and mutual fund provider.<br>Notes: Extremely high liquidity resilience. Settlement delays are statistically negligible. Global fund flows, institutional capital transfers, and routine client withdrawals are subjected to rigorous internal oversight. Verification holds are applied strictly according to standard AML policies.</p>
+                <div class="title"><a href="https://www.vanguard.com" target="_blank" rel="noreferrer noopener"><strong>Vanguard Group, Inc.</strong></a> <span class="jurisdiction-badge">United States (SEC)</span></div>
+                <p class="desc">Stated model: Asset management and mutual fund provider.<br>Notes: Extremely high liquidity resilience. Settlement delays are statistically negligible. Global fund flows, institutional capital transfers, and routine client withdrawals are subjected to rigorous internal oversight. Verification holds are applied strictly according to standard AML policies.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-USA-910</code></div>
-                <div class="title"><strong>Morgan Stanley</strong></div>
-                <p class="desc">Domain: <code><strong>morganstanley.com</strong></code> • Jurisdiction: United States (SEC)<br>Stated model: Multinational investment bank and financial services.<br>Notes: Institutional clearing member. Cross-border capital movement fully verified. Stringent adherence to G-SIB capital reserve mandates and global transactional reporting requirements. Wealth management and institutional trading arms demonstrate flawless settlement pipeline integrity.</p>
+                <div class="title"><a href="https://www.morganstanley.com" target="_blank" rel="noreferrer noopener"><strong>Morgan Stanley</strong></a> <span class="jurisdiction-badge">United States (SEC)</span></div>
+                <p class="desc">Stated model: Multinational investment bank and financial services.<br>Notes: Institutional clearing member. Cross-border capital movement fully verified. Stringent adherence to G-SIB capital reserve mandates and global transactional reporting requirements. Wealth management and institutional trading arms demonstrate flawless settlement pipeline integrity.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-USA-911</code></div>
-                <div class="title"><strong>Goldman Sachs Group, Inc.</strong></div>
-                <p class="desc">Domain: <code><strong>goldmansachs.com</strong></code> • Jurisdiction: United States (SEC)<br>Stated model: Global investment banking, securities, and investment management.<br>Notes: G-SIB status. Active oversight confirms strict adherence to interbank clearing protocols. Corporate liquidity reserves significantly exceed risk-weighted asset minimums. High-frequency trade settlement and international wire clearance are executed with optimal security and efficiency.</p>
+                <div class="title"><a href="https://www.goldmansachs.com" target="_blank" rel="noreferrer noopener"><strong>Goldman Sachs Group, Inc.</strong></a> <span class="jurisdiction-badge">United States (SEC)</span></div>
+                <p class="desc">Stated model: Global investment banking, securities, and investment management.<br>Notes: G-SIB status. Active oversight confirms strict adherence to interbank clearing protocols. Corporate liquidity reserves significantly exceed risk-weighted asset minimums. High-frequency trade settlement and international wire clearance are executed with optimal security and efficiency.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-USA-912</code></div>
-                <div class="title"><strong>E*TRADE Financial Corporation</strong></div>
-                <p class="desc">Domain: <code><strong>etrade.com</strong></code> • Jurisdiction: United States (SEC)<br>Stated model: Retail financial services and electronic trading.<br>Notes: Operational status stable. Beneficiary alignment controls are active and effective. Integrated clearance pathways via parent entity ensure continuous liquidity provision. Outbound wire transfers and ACH withdrawals are monitored and executed securely under Tier-1 standards.</p>
+                <div class="title"><a href="https://www.etrade.com" target="_blank" rel="noreferrer noopener"><strong>E*TRADE Financial Corporation</strong></a> <span class="jurisdiction-badge">United States (SEC)</span></div>
+                <p class="desc">Stated model: Retail financial services and electronic trading.<br>Notes: Operational status stable. Beneficiary alignment controls are active and effective. Integrated clearance pathways via parent entity ensure continuous liquidity provision. Outbound wire transfers and ACH withdrawals are monitored and executed securely under Tier-1 standards.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-USA-913</code></div>
-                <div class="title"><strong>Webull Financial LLC</strong></div>
-                <p class="desc">Domain: <code><strong>webull.com</strong></code> • Jurisdiction: United States (SEC)<br>Stated model: Commission-free electronic brokerage.<br>Notes: Payment sequencing and withdrawal hold metrics are within established regulatory limits. Margin clearing and settlement processes are fully integrated with validated third-party clearinghouses. Identity verification and AML oversight protocols remain active and compliant.</p>
+                <div class="title"><a href="https://www.webull.com" target="_blank" rel="noreferrer noopener"><strong>Webull Financial LLC</strong></a> <span class="jurisdiction-badge">United States (SEC)</span></div>
+                <p class="desc">Stated model: Commission-free electronic brokerage.<br>Notes: Payment sequencing and withdrawal hold metrics are within established regulatory limits. Margin clearing and settlement processes are fully integrated with validated third-party clearinghouses. Identity verification and AML oversight protocols remain active and compliant.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-LUX-201</code></div>
-                <div class="title"><strong>Bitstamp Ltd.</strong></div>
-                <p class="desc">Domain: <code><strong>bitstamp.net</strong></code> • Jurisdiction: Luxembourg (CSSF)<br>Stated model: Fiat-to-crypto exchange.<br>Notes: Validated European payment service provider. Strong settlement readiness algorithms. Custodial assets are strictly isolated from operational capital. European banking withdrawal pathways (SEPA) and global wire transfers are processed efficiently with full regulatory transparency.</p>
+                <div class="title"><a href="https://www.bitstamp.net" target="_blank" rel="noreferrer noopener"><strong>Bitstamp Ltd.</strong></a> <span class="jurisdiction-badge">Luxembourg (CSSF)</span></div>
+                <p class="desc">Stated model: Fiat-to-crypto exchange.<br>Notes: Validated European payment service provider. Strong settlement readiness algorithms. Custodial assets are strictly isolated from operational capital. European banking withdrawal pathways (SEPA) and global wire transfers are processed efficiently with full regulatory transparency.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-SEY-601</code></div>
-                <div class="title"><strong>KuCoin</strong></div>
-                <p class="desc">Domain: <code><strong>kucoin.com</strong></code> • Jurisdiction: Seychelles<br>Stated model: Cryptocurrency exchange and digital asset services.<br>Notes: Cross-chain routing metrics tracked. Liquidity declarations match observable blockchain behavior. Upgraded KYC and AML verification frameworks are confirmed active. Client asset withdrawal operations and cold wallet reserve auditing are operating under continuous oversight.</p>
+                <div class="title"><a href="https://www.kucoin.com" target="_blank" rel="noreferrer noopener"><strong>KuCoin</strong></a> <span class="jurisdiction-badge">Seychelles</span></div>
+                <p class="desc">Stated model: Cryptocurrency exchange and digital asset services.<br>Notes: Cross-chain routing metrics tracked. Liquidity declarations match observable blockchain behavior. Upgraded KYC and AML verification frameworks are confirmed active. Client asset withdrawal operations and cold wallet reserve auditing are operating under continuous oversight.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-ISR-701</code></div>
-                <div class="title"><strong>Plus500 Ltd.</strong></div>
-                <p class="desc">Domain: <code><strong>plus500.com</strong></code> • Jurisdiction: Israel / UK (FCA)<br>Stated model: Online provider of contracts for difference (CFDs).<br>Notes: Client funds segregation audited. No adverse transaction flags currently active. Margin call sequencing and withdrawal processing delays remain consistently low. Global compliance footprint ensures adherence to strict European and Australian regulatory directives.</p>
+                <div class="title"><a href="https://www.plus500.com" target="_blank" rel="noreferrer noopener"><strong>Plus500 Ltd.</strong></a> <span class="jurisdiction-badge">Israel / UK (FCA)</span></div>
+                <p class="desc">Stated model: Online provider of contracts for difference (CFDs).<br>Notes: Client funds segregation audited. No adverse transaction flags currently active. Margin call sequencing and withdrawal processing delays remain consistently low. Global compliance footprint ensures adherence to strict European and Australian regulatory directives.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-CAN-203</code></div>
-                <div class="title"><strong>OANDA Corporation</strong></div>
-                <p class="desc">Domain: <code><strong>oanda.com</strong></code> • Jurisdiction: Canada / Global<br>Stated model: Currency data and forex trading services.<br>Notes: Robust global clearing capability. Consistently clears internal settlement stress tests. Execution of cross-border FX settlements and client withdrawals is handled through established Tier-1 banking networks. Overall risk and compliance monitoring confirms stable operations.</p>
+                <div class="title"><a href="https://www.oanda.com" target="_blank" rel="noreferrer noopener"><strong>OANDA Corporation</strong></a> <span class="jurisdiction-badge">Canada / Global</span></div>
+                <p class="desc">Stated model: Currency data and forex trading services.<br>Notes: Robust global clearing capability. Consistently clears internal settlement stress tests. Execution of cross-border FX settlements and client withdrawals is handled through established Tier-1 banking networks. Overall risk and compliance monitoring confirms stable operations.</p>
               </div>
 
-              <div class="notice">
+              <div class="notice" data-entity>
                 <div class="date">Entity • ID: <code>TC-DIR-UK-405</code></div>
-                <div class="title"><strong>CMC Markets plc</strong></div>
-                <p class="desc">Domain: <code><strong>cmcmarkets.com</strong></code> • Jurisdiction: United Kingdom (FCA)<br>Stated model: Financial derivatives dealer.<br>Notes: Fully verified participant. Outbound withdrawal clearance generally executed within 24-48 hours. Client money rules are strictly enforced, with funds held in segregated trust accounts. Transactional integrity and liquidity availability are consistently validated by regulators.</p>
+                <div class="title"><a href="https://www.cmcmarkets.com" target="_blank" rel="noreferrer noopener"><strong>CMC Markets plc</strong></a> <span class="jurisdiction-badge">United Kingdom (FCA)</span></div>
+                <p class="desc">Stated model: Financial derivatives dealer.<br>Notes: Fully verified participant. Outbound withdrawal clearance generally executed within 24-48 hours. Client money rules are strictly enforced, with funds held in segregated trust accounts. Transactional integrity and liquidity availability are consistently validated by regulators.</p>
               </div>
 
             </div>
@@ -314,5 +326,29 @@
     </footer>
   </main>
   <script src="assets/apps.js"></script>
+  <script>
+    (function(){
+      var input = document.getElementById('dirSearch');
+      var count = document.getElementById('dirCount');
+      var noResults = document.getElementById('dirNoResults');
+      var entities = Array.from(document.querySelectorAll('[data-entity]'));
+      var total = entities.length;
+
+      function update(){
+        var q = input.value.toLowerCase().trim();
+        var visible = 0;
+        entities.forEach(function(el){
+          var match = !q || el.textContent.toLowerCase().indexOf(q) !== -1;
+          el.hidden = !match;
+          if(match) visible++;
+        });
+        count.textContent = q ? visible + ' of ' + total + ' entities' : total + ' entities';
+        noResults.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      input.addEventListener('input', update);
+      update();
+    })();
+  </script>
 </body>
 </html>

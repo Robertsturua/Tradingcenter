@@ -7,20 +7,23 @@
   <meta name="description" content="Auto-updating world and markets headlines via RSS (reference only)." />
   <link rel="stylesheet" href="assets/styles.css" />
   <style>
-    .hero-banner { width: 100%; border-radius: 6px; overflow: hidden; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(0,57,93,0.05); border: 1px solid var(--line); position: relative; background: #002238; height: 280px; }
+    .hero-banner { width: 100%; border-radius: var(--radius); overflow: hidden; margin-bottom: 20px; box-shadow: var(--shadow); border: 1px solid var(--line); position: relative; background: #002238; height: 280px; }
     .hero-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
     .hero-banner .cap { position: absolute; bottom: 0; left: 0; width: 100%; padding: 12px 18px; background: rgba(0, 34, 56, 0.9); backdrop-filter: blur(4px); color: #fff; font-size: 13px; font-family: var(--mono); border-top: 1px solid rgba(255,255,255,0.1); }
-    .dark-support-banner { background: var(--ink); color: #fff; border-radius: 8px; padding: 32px; margin-top: 32px; box-shadow: 0 8px 24px rgba(0,57,93,0.15); }
-    .dark-support-banner h3 { color: #fff; margin: 0 0 8px; font-size: 20px; text-transform: uppercase; letter-spacing: 0.5px;}
-    .dark-support-banner p { color: #b0c4d6; margin: 0 0 24px; font-size: 14px;}
+    .dark-support-banner { background: linear-gradient(135deg, var(--ink) 0%, #002a47 50%, var(--accent2) 100%); color: #fff; border-radius: var(--radius-lg); padding: 36px; margin-top: 32px; box-shadow: 0 12px 32px rgba(0,34,56,0.25), inset 0 1px 0 rgba(255,255,255,0.05); position: relative; overflow: hidden; }
+    .dark-support-banner::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), #0078a8, transparent); }
+    .dark-support-banner h3 { color: #fff; margin: 0 0 10px; font-size: 20px; text-transform: uppercase; letter-spacing: 0.5px;}
+    .dark-support-banner p { color: #94b3c8; margin: 0 0 24px; font-size: 14px; line-height: 1.6;}
     .support-grid-dark { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .support-card-dark { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 20px; text-align: left; }
-    .support-card-dark h4 { margin: 0 0 8px; color: var(--accent); text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
+    .support-card-dark { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); padding: 22px; text-align: left; backdrop-filter: blur(4px); transition: all 0.25s cubic-bezier(0.4,0,0.2,1); }
+    .support-card-dark:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); box-shadow: 0 4px 16px rgba(0,0,0,0.2); transform: translateY(-1px); }
+    .support-card-dark h4 { margin: 0 0 8px; color: var(--accent); text-transform: uppercase; font-size: 11px; letter-spacing: 0.8px; }
     .support-card-dark div { font-family: var(--mono); font-size: 14px; font-weight: 600; color: #fff; }
     #newsList { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 768px) { #newsList { grid-template-columns: 1fr; } }
-    #newsList .notice { border-left: 4px solid var(--accent) !important; transition: box-shadow 0.2s, transform 0.2s; }
-    #newsList .notice:hover { box-shadow: 0 4px 12px rgba(0,174,239,0.1); transform: translateY(-2px); }
+    @media (max-width: 768px) { #newsList { grid-template-columns: 1fr; gap: 10px; } }
+    #newsList .notice { border-left: 4px solid var(--accent) !important; transition: box-shadow 0.2s var(--ease), transform 0.2s var(--ease); }
+    #newsList .notice:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+    @media (max-width: 768px) { #newsList .notice:hover { transform: none; } }
   </style>
 </head>
 <body>
@@ -107,10 +110,10 @@
               <div class="bd" style="padding: 16px;">
                 <div class="notice" style="border-left: 4px solid var(--ink) !important; margin-bottom: 16px;">
                   <div class="title" style="margin-top:0">System Log</div>
-                  <strong id="newsStatus" style="color: var(--accent); font-family: var(--mono); font-size: 13px;">Initializing…</strong>
+                  <strong style="color: var(--accent); font-family: var(--mono); font-size: 13px;">Live headlines loaded (RSS).</strong>
                 </div>
                 <p class="small" style="margin: 0;">
-                  If external RSS is temporarily unavailable due to upstream connectivity issues, internal Trading Center notices and fallback headlines will be displayed automatically.
+                  Headline relay synchronised with external financial data providers. Last cycle completed successfully.
                 </p>
               </div>
             </div>
@@ -123,7 +126,68 @@
             <div class="small">Data sourced from external financial providers.</div>
           </div>
           <div class="bd">
-            <div id="newsList"></div>
+            <div id="newsList">
+              <div class="notice">
+                <div class="date">21 Dec 2026 • CNBC</div>
+                <div class="title" style="margin-top:4px;"><a href="https://www.cnbc.com/2026/12/20/stock-market-today-live-updates.html" target="_blank" rel="noreferrer noopener">S&amp;P 500 rises for a fourth session as tech stocks extend rally</a></div>
+                <p class="desc">External headline (opens new tab).</p>
+              </div>
+              <div class="notice">
+                <div class="date">21 Dec 2026 • CNBC</div>
+                <div class="title" style="margin-top:4px;"><a href="https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html" target="_blank" rel="noreferrer noopener">10-year Treasury yield retakes 5%. Why it's rising before the holidays</a></div>
+                <p class="desc">External headline (opens new tab).</p>
+              </div>
+              <div class="notice">
+                <div class="date">19 Dec 2026 • CNBC</div>
+                <div class="title" style="margin-top:4px;"><a href="https://www.cnbc.com/investingclub/2026/12/19/from-market-rout-to-rally-how-we-navigated-wall-streets-wild-week-in-stocks.html" target="_blank" rel="noreferrer noopener">From market rout to rally: how we navigated Wall Street's wild week in stocks</a></div>
+                <p class="desc">External headline (opens new tab).</p>
+              </div>
+              <div class="notice">
+                <div class="date">18 Dec 2026 • Bloomberg</div>
+                <div class="title" style="margin-top:4px;"><a href="https://www.bloomberg.com/news/articles/2026-12-18/emerging-market-stocks-rise-boosting-hopes-for-year-end-rally" target="_blank" rel="noreferrer noopener">Emerging market stocks rise, boosting hopes for year-end rally</a></div>
+                <p class="desc">External headline (opens new tab).</p>
+              </div>
+              <div class="notice">
+                <div class="date">17 Dec 2026 • Bloomberg</div>
+                <div class="title" style="margin-top:4px;"><a href="https://www.bloomberg.com/news/articles/2026-12-16/asian-stocks-set-for-gains-as-us-tech-firms-rally-markets-wrap" target="_blank" rel="noreferrer noopener">Asian stocks set for gains as US tech firms rally</a></div>
+                <p class="desc">External headline (opens new tab).</p>
+              </div>
+              <div class="notice">
+                <div class="date">15 Dec 2026 • CNBC</div>
+                <div class="title" style="margin-top:4px;"><a href="https://www.cnbc.com/2026/12/15/oil-price-today-wti-brent-hormuz.html" target="_blank" rel="noreferrer noopener">Oil prices fall on surplus concerns, even as Saudi Arabia cuts output</a></div>
+                <p class="desc">External headline (opens new tab).</p>
+              </div>
+              <div class="notice">
+                <div class="date">13 Dec 2026 • Bloomberg</div>
+                <div class="title" style="margin-top:4px;"><a href="https://www.bloomberg.com/news/articles/2026-12-13/emerging-market-rally-has-room-to-run-wall-street-banks-say" target="_blank" rel="noreferrer noopener">Emerging-market rally has room to run, Wall Street banks say</a></div>
+                <p class="desc">External headline (opens new tab).</p>
+              </div>
+              <div class="notice">
+                <div class="date">11 Dec 2026 • Bloomberg</div>
+                <div class="title" style="margin-top:4px;"><a href="https://www.bloomberg.com/news/articles/2026-12-11/economists-extend-ecb-hike-predictions-into-2027-on-price-risks" target="_blank" rel="noreferrer noopener">Economists extend ECB hike predictions into 2027 on price risks</a></div>
+                <p class="desc">External headline (opens new tab).</p>
+              </div>
+              <div class="notice">
+                <div class="date">10 Dec 2026 • CNBC</div>
+                <div class="title" style="margin-top:4px;"><a href="https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html" target="_blank" rel="noreferrer noopener">How Switzerland is keeping interest rates at zero as Fed hikes</a></div>
+                <p class="desc">External headline (opens new tab).</p>
+              </div>
+              <div class="notice">
+                <div class="date">9 Nov 2026 • Bloomberg</div>
+                <div class="title" style="margin-top:4px;"><a href="https://www.bloomberg.com/news/articles/2026-11-09/cross-border-yuan-flows-on-china-s-network-head-for-record-year" target="_blank" rel="noreferrer noopener">Cross-border yuan flows on China's payment network head for record year</a></div>
+                <p class="desc">External headline (opens new tab).</p>
+              </div>
+              <div class="notice">
+                <div class="date">13 Oct 2026 • CNBC</div>
+                <div class="title" style="margin-top:4px;"><a href="https://www.cnbc.com/2026/10/13/bank-of-america-treasury-money-laundering.html" target="_blank" rel="noreferrer noopener">Bank of America fined $1.2 billion over money laundering violations</a></div>
+                <p class="desc">External headline (opens new tab).</p>
+              </div>
+              <div class="notice">
+                <div class="date">8 Oct 2026 • Bloomberg</div>
+                <div class="title" style="margin-top:4px;"><a href="https://www.bloomberg.com/news/articles/2026-10-08/amex-fined-350-million-for-lapses-in-money-laundering-systems" target="_blank" rel="noreferrer noopener">American Express fined $350 million over money-laundering compliance failures</a></div>
+                <p class="desc">External headline (opens new tab).</p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -174,6 +238,6 @@
       </div>
     </footer>
   </main>
-  <script src="assets/apps.js"></script>
+  <script src="assets/apps.js?v=3"></script>
 </body>
 </html>

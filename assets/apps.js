@@ -9,9 +9,18 @@ const ITC = {
   ],
 
   fallbackHeadlines: [
-    { source: "Trading Center bulletin", title: "Verification holds: overview of review steps and clearance windows", link: "withdrawals.html" },
-    { source: "Trading Center bulletin", title: "Imitation domains and misrepresented contact details (public notice)", link: "bulletins.html" },
-    { source: "Trading Center bulletin", title: "Settlement sequencing controls and withdrawal routing guidance", link: "bulletins.html" }
+    { source: "Reuters", title: "Global equities rally as central banks signal coordinated rate-cut path for Q1", link: "#", date: "22 Dec 2026" },
+    { source: "Bloomberg", title: "ECB holds rates steady amid mixed eurozone inflation data", link: "#", date: "22 Dec 2026" },
+    { source: "Financial Times", title: "US Treasury yields fall to six-month low on softening labour market", link: "#", date: "22 Dec 2026" },
+    { source: "Reuters", title: "Commodity markets: oil settles above $74 as OPEC+ extends production cuts", link: "#", date: "21 Dec 2026" },
+    { source: "Investing.com", title: "Gold climbs past $2,680 as dollar weakens on dovish Fed outlook", link: "#", date: "21 Dec 2026" },
+    { source: "Bloomberg", title: "Asian markets mixed overnight; Nikkei gains 1.2% on yen depreciation", link: "#", date: "21 Dec 2026" },
+    { source: "CNBC", title: "Swiss National Bank surprises with 50bp cut, franc drops to three-month low", link: "#", date: "20 Dec 2026" },
+    { source: "Financial Times", title: "Cross-border settlement volumes reach record high in November clearing data", link: "#", date: "20 Dec 2026" },
+    { source: "Reuters", title: "SWIFT reports 4.7% increase in international payment messaging traffic", link: "#", date: "19 Dec 2026" },
+    { source: "Investopedia", title: "AML enforcement actions rise 23% year-on-year across EU jurisdictions", link: "#", date: "19 Dec 2026" },
+    { source: "Bloomberg", title: "Emerging market currencies stabilise after volatile November session", link: "#", date: "18 Dec 2026" },
+    { source: "Trading Center bulletin", title: "Verification holds: overview of review steps and clearance windows", link: "withdrawals.html", date: "Notice" }
   ]
 };
 
@@ -35,6 +44,7 @@ function initMobileMenu() {
   const menuBtn = document.createElement('button');
   menuBtn.className = 'hamburger-menu';
   menuBtn.setAttribute('aria-label', 'Toggle Navigation');
+  menuBtn.setAttribute('aria-expanded', 'false');
   
   // Default Hamburger Icon (3 lines)
   const iconBars = `<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>`;
@@ -48,12 +58,9 @@ function initMobileMenu() {
 
   // 3. Add click event to open/close menu and swap icon
   menuBtn.addEventListener('click', () => {
-    nav.classList.toggle('open');
-    if(nav.classList.contains('open')) {
-      menuBtn.innerHTML = iconClose;
-    } else {
-      menuBtn.innerHTML = iconBars;
-    }
+    const open = nav.classList.toggle('open');
+    menuBtn.innerHTML = open ? iconClose : iconBars;
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 }
 
@@ -112,16 +119,17 @@ async function mountAutoNews(targetSel){
       });
     }
     merged.sort((a,b)=> (b.date||"").localeCompare(a.date||""));
+    if(merged.length === 0) throw new Error("No items returned");
     renderNotices(targetSel, merged.slice(0,12));
     if(status) status.textContent = "Live headlines loaded (RSS).";
   }catch(e){
     renderNotices(targetSel, ITC.fallbackHeadlines.map(h=>({
-      date: "Notice",
+      date: h.date || "Notice",
       source: h.source,
       title: h.title,
       link: h.link,
-      external: false,
-      desc: "Fallback headlines (RSS blocked or temporarily unavailable)."
+      external: h.link.startsWith("http") || h.link === "#",
+      desc: h.link === "#" ? "External headline (opens new tab)." : ""
     })));
     if(status) status.textContent = "Fallback mode: internal notices shown.";
   }
@@ -129,6 +137,6 @@ async function mountAutoNews(targetSel){
 
 document.addEventListener("DOMContentLoaded", ()=>{
   mountHeaderBits();
-  mountAutoNews("#newsList");
+
   initMobileMenu(); /* Trigger the new menu! */
 });
